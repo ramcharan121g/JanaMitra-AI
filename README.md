@@ -2,7 +2,7 @@
 
 JanaMitra helps people explore 27 government programmes in Telugu and English. It combines local classification, official source lookups and optional Groq answers.
 
-[Live demo](https://helpful-heliotrope-89a3a3.netlify.app/) · [Netlify deployment](NETLIFY.md) · [Catalogue](catalogue.csv) · [Source review](review.csv)
+[Live demo](https://janamitra.netlify.app/) · [Netlify deployment](NETLIFY.md) · [Catalogue](catalogue.csv) · [Source review](review.csv)
 
 The Netlify version uses the exported classifier, Node server function and India.gov.in directory links. Run `npm ci`, `npm run build` and `node test-netlify.mjs` to build and check that version. Keep credentials in the hosting environment.
 

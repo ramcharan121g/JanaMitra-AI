@@ -11,7 +11,7 @@ From this directory in a terminal authenticated to the account that owns the cla
     npm run build
     node test-netlify.mjs
     npx netlify-cli@27.29.0 login
-    npx netlify-cli@27.29.0 deploy --prod --no-build --site helpful-heliotrope-89a3a3 --dir public --functions netlify/functions
+    npx netlify-cli@27.29.0 deploy --prod --no-build --site janamitra --dir public --functions netlify/functions
 
 Use the site ID instead of the name if you renamed the site. Check /api/config for {"available":true}. This only tests that a key is set. Enable Send to Groq and ask "PMUY documents". Check the answer label and source excerpt to verify generation. Without a working key or eligible live excerpt, responses use saved guidance. No question is sent to Groq unless selected. Government lookups are limited to catalogue pages.
 
