@@ -51,15 +51,17 @@ def checked(i):
     return review[i]["scope"]=="benefit and screening"
 
 topics=json.loads(Path("topics.json").read_text(encoding="utf8"))
+translations=json.loads(Path("translations.json").read_text(encoding="utf8"))
 aliases={
-    26:["e-shram","eshram","ఈ-శ్రమ్","ఈశ్రమ్"],
-    10:["pmuy","ujjwala","ఉజ్వల","గ్యాస్ కనెక్షన్"],
-    11:["jsy","జననీ సురక్ష"], 13:["vidyalaxmi"],16:["విశ్వకర్మ"],
+    0:["पीएम किसान","பிஎம் கிசான்"],
+    26:["ई श्रम", "ई-श्रम", "இ-ஷ்ரம்","e-shram","eshram","ఈ-శ్రమ్","ఈశ్రమ్"],
+    10:["उज्ज्वला", "उज्जवला", "गैस कनेक्शन", "உஜ்வலா", "எரிவாயு இணைப்பு","pmuy","ujjwala","ఉజ్వల","గ్యాస్ కనెక్షన్"],
+    11:["jsy","జననీ సురక్ష"], 13:["vidyalaxmi"],16:["विश्वकर्मा", "விஸ்வகர்மா","విశ్వకర్మ"],
     20:["jssk","ఉచిత ప్రసవం","జననీ శిశు","free delivery","సిజేరియన్"],
-    21:["vb g ram g","vb-gram-g","గ్రామీణ ఉపాధి","ఉపాధి హామీ","rural employment"],
-    22:["pmjdy","jan dhan","jan-dhan","జన్ ధన్","జనధన్"],
-    23:["apy","atal pension","అటల్"],
-    24:["vatsalya","వాత్సల్య"],25:["all citizen","జాతీయ పింఛను వ్యవస్థ"]
+    21:["मनरेगा रोजगार", "ग्रामीण रोजगार", "கிராமப்புற வேலை","vb g ram g","vb-gram-g","గ్రామీణ ఉపాధి","ఉపాధి హామీ","rural employment"],
+    22:["जन धन", "जनधन", "ஜன் தன்", "ஜன்தன்","pmjdy","jan dhan","jan-dhan","జన్ ధన్","జనధన్"],
+    23:["अटल पेंशन", "அடல் ஓய்வூதியம்","apy","atal pension","అటల్"],
+    24:["वात्सल्य", "வாத்சல்யா","vatsalya","వాత్సల్య"],25:["all citizen","జాతీయ పింఛను వ్యవస్థ"]
 }
 app=FastAPI()
 
@@ -81,7 +83,7 @@ async def search(payload:dict):
         return dict(ids=[],docs=False)
     words=q.split()
     scores=model.decision_function([q]+words).max(axis=0)
-    docs=any(w in q for w in ['doc','paper','పత్ర','డాక్యు','patra'])
+    docs=any(w in q for w in topics['Documents']) or any(w in q for w in ['doc','paper','పత్ర','డాక్యు','patra'])
     best=[c for s,c in sorted(zip(scores,model.classes_),reverse=True) if s>-.52 and c!='Documents']
     direct=[i for i,r in enumerate(rows) if len(q)>2 and (q in r[1].lower() or r[1].lower() in q)]
     matches=[i for i, terms in aliases.items() if any(re.search(r"(?<![a-z])"+re.escape(t)+r"(?![a-z])",q) for t in terms)]
@@ -102,7 +104,9 @@ async def config():
 
 @app.post("/api/ask")
 async def ask(query: ai.Query):
-    if re.search("[ఀ-౿]", query.q):
+    if not query.lang:
+        query.lang=next((c for pattern,c in [("[ऀ-ॿ]","hi"),("[஀-௿]","ta"),("[ఀ-౿]","te")] if re.search(pattern,query.q)), "te" if query.te else "en")
+    if query.lang=="te":
         query.te = True
     local = await search({"q": query.q})
     prior = [i for i in query.context if 0 <= i < len(rows)]
@@ -120,6 +124,16 @@ async def ask(query: ai.Query):
             reply = await ai.generate(query, records)
             if reply:
                 return dict(web=web,mode="groq", answer=reply.answer, ids=reply.ids, docs=local["docs"])
+    if query.lang in translations:
+        answer = "किस योजना या श्रेणी की जानकारी चाहिए?" if query.lang=="hi" else "எந்தத் திட்டம் அல்லது வகை பற்றி அறிய விரும்புகிறீர்கள்?"
+        if ids:
+            i=ids[0]
+            fields=translations[query.lang][i]
+            info=fields[0]
+            if checked(i):
+                info=(fields[2] if local["docs"] else info+" "+fields[1])+" — "+fields[3]
+            answer=rows[i][1]+" — "+info
+        return dict(web=web,mode=mode,answer=answer,ids=ids,docs=bool(ids and checked(ids[0]) and local["docs"]))
     if ids:
         r = rows[ids[0]]
         offset = int(query.te)

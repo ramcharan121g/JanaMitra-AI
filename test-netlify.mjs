@@ -58,3 +58,16 @@ const fallback=await response.json()
 assert.equal(fallback.directory.state,'saved')
 assert.equal(fallback.directory.search,directoryResult.directory.search)
 console.log('Directory and fallback checks passed')
+const {localize}=await import('./language.mjs')
+for(const [lang,script,example] of [['hi',/[ऀ-ॿ]/,'मुझे गैस कनेक्शन चाहिए'],['ta',/[஀-௿]/,'எரிவாயு இணைப்பு வேண்டும்'],['te',/[ఀ-౿]/,'నాకు గ్యాస్ కనెక్షన్ కావాలి'],['en',/[a-z]/,'PMUY documents']]){
+ const found=await api('ask',{q:example,online:false})
+ assert.equal(found.ids[0],10)
+ assert.match(found.answer.split(' — ')[1],script)
+ const follow=await api('ask',{q:'PMUY documents',lang,online:false})
+ assert.match(follow.answer.split(' — ')[1],script)
+ for(const r of await api('schemes')){
+  const row=localize(r,lang)
+  for(const i of r[5]?[3,5,7,10]:[3])assert.match(row[i+(lang==='te'?1:0)],script)
+ }
+}
+console.log('Four-language catalogue, screening and search tests passed')

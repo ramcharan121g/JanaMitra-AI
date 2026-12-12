@@ -1,6 +1,6 @@
 # JanaMitra AI · Track 03
 
-JanaMitra helps people explore 27 government programmes in Telugu and English. It combines local classification, official source lookups and optional Groq answers.
+JanaMitra helps people explore 27 government programmes in Telugu, Hindi, Tamil and English. It combines local classification, official source lookups and optional Groq answers.
 
 [Live demo](https://janamitra.netlify.app/) · [Netlify deployment](NETLIFY.md) · [Catalogue](catalogue.csv) · [Source review](review.csv)
 
@@ -18,7 +18,7 @@ Open http://127.0.0.1:8743. The frontend is prebuilt. To change it, install Node
 
 Try “నాకు గ్యాస్ కనెక్షన్ కావాలి” and select PM Ujjwala Yojana. Switch to తెలుగు, try the screening question and bookmark the scheme. Bookmarks live in this browser. Browser speech support varies and may send audio or text to an external service. Use typing for offline demos. Avoid personal identifiers.
 
-At startup, app.py trains a character TF-IDF linear SVM from Telugu templates in regional.py and prompts.tsv, seed terms in train and scheme names in data. It retrieves matching entries from a fixed catalogue loaded into SQLite. The smoke tests cover representative inputs and overlap with seed vocabulary. They do not establish accuracy. No GPU or key required.
+At startup, app.py trains a character TF-IDF linear SVM from Hindi and Tamil examples in multilingual.tsv, Telugu templates in regional.py and prompts.tsv, seed terms in train and scheme names in data. It retrieves matching entries from a fixed catalogue loaded into SQLite. The smoke tests cover representative inputs and overlap with seed vocabulary. They do not establish accuracy. No GPU or key required.
 
 Before public use, check every entry against dated official guidelines, replace general portal links with exact citations, review translations and gather consented, independently labeled examples with a separate evaluation set. Each pipe-separated data row contains category, name, paired English/Telugu summary, question and document hints, portal and first contact. One screening question cannot establish eligibility. Portal availability and scheme status can change.
 
@@ -39,7 +39,7 @@ These tests use simulated provider responses and never need a key.
 
 ## Track 03 · PS 03
 
-Run python regional.py to reproduce training.csv, metrics.txt and predictions.csv. The app fits this same model locally at startup without reading heldout.tsv. The training set contains 512 template-generated Telugu queries (64 topics with eight question patterns each), supplemented by vocabulary and scheme names. The 45 separate evaluation queries include Telugu script and romanized or mixed questions. These developer-authored examples share topic vocabulary with training. Neither set has undergone independent native-speaker review.
+Run python regional.py to reproduce training.csv, metrics.txt and predictions.csv. The app fits this same model locally at startup without reading heldout.tsv. The training set contains 512 template-generated Telugu queries (64 topics with eight question patterns each), supplemented by vocabulary and scheme names. The 63 separate evaluation queries include Telugu, Hindi, Tamil and romanized or mixed questions. Hindi and Tamil seed terms and templated queries come from multilingual.tsv. These developer-authored examples share topic vocabulary with training. Neither set has undergone independent native-speaker review.
 
 The classifier predicts one of nine welfare information intents. Local search uses additional word scores and catalogue matching. The reported metrics measure the classifier on whole questions only. They do not measure retrieval, benefit eligibility, factual accuracy or generated answer quality. Check predictions.csv for mistakes.
 
@@ -62,3 +62,11 @@ The web lookup sends only preset page and robots.txt requests. It reveals the se
 Results include web[].state (live, cached or unavailable), URL, UTC retrieval attempt time and excerpt. Pages are cached in process for five minutes and failures for 30 seconds. The scraper checks robots.txt, reads HTML only, skips page redirects and does not execute JavaScript. Blocking, timeouts, missing scheme text, PDFs and script-rendered pages can prevent retrieval. Retrieval does not certify freshness, completeness or factual accuracy. This is catalogue-scoped search, not open-web discovery.
 
 Run python test_lookup.py for isolated scraper and integration tests.
+
+## Language support
+
+The header language selector remembers the choice in this browser. Typing Hindi, Tamil or Telugu script selects that language for the response. English text and scheme acronyms use the selected language. Browser speech features require support for the selected language on the device. Official programme names and original English source excerpts are retained for reference. The translations are prototype content awaiting independent language review.
+
+Run `python regional.py` for the training and evaluation exports and `python build_static.py` to refresh classifier.json after training data changes. Run `npm run build` for the production frontend. The independent static demo is generated in netlify-dist.
+
+The prototype evaluation includes 63 developer-written examples, with vocabulary overlap. The 59 correct classifications do not measure translation quality, source freshness or eligibility accuracy.

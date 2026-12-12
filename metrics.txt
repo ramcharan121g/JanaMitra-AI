@@ -1,16 +1,16 @@
-642 unique training pairs
+897 unique training pairs
               precision    recall  f1-score   support
 
- Agriculture      1.000     1.000     1.000         5
-     Banking      1.000     1.000     1.000         5
-   Documents      1.000     1.000     1.000         5
-   Education      1.000     0.600     0.750         5
-      Health      0.800     0.800     0.800         5
-     Housing      0.833     1.000     0.909         5
-     Pension      0.833     1.000     0.909         5
-       Women      1.000     0.800     0.889         5
-        Work      0.833     1.000     0.909         5
+ Agriculture      1.000     1.000     1.000         7
+     Banking      1.000     1.000     1.000         7
+   Documents      1.000     1.000     1.000         7
+   Education      1.000     0.714     0.833         7
+      Health      0.857     0.857     0.857         7
+     Housing      0.875     1.000     0.933         7
+     Pension      0.875     1.000     0.933         7
+       Women      1.000     0.857     0.923         7
+        Work      0.875     1.000     0.933         7
 
-    accuracy                          0.911        45
-   macro avg      0.922     0.911     0.907        45
-weighted avg      0.922     0.911     0.907        45
+    accuracy                          0.937        63
+   macro avg      0.942     0.937     0.935        63
+weighted avg      0.942     0.937     0.935        63

@@ -1,3 +1,4 @@
+from typing import Literal
 import json
 import os
 import re
@@ -12,6 +13,7 @@ MODEL = os.getenv("GROQ_MODEL") or "llama-3.3-70b-versatile"
 
 class Query(BaseModel):
     q: str = Field(min_length=1, max_length=500)
+    lang: Literal["en","te","hi","ta"] | None = None
     te: bool = False
     online: bool = False
     context: list[int] = Field(default_factory=list, max_length=3)
@@ -23,7 +25,7 @@ class Answer(BaseModel):
 
 
 async def generate(query, records):
-    language = "Telugu script" if query.te else "English"
+    language = {"te":"Telugu script","hi":"Hindi in Devanagari","ta":"Tamil script"}.get(query.lang,"English")
     instruction = f"""You explain Indian welfare schemes in simple {language}.
 Return JSON only with keys answer (plain text, up to four short sentences)
 and ids (one to three matching integer record IDs). Only use facts from

@@ -15,6 +15,13 @@ def training():
         for topic in topics:
             for template in templates:
                 yield template.format(topic),label
+    for label,hindi,tamil in read("multilingual.tsv"):
+        for word in hindi.split():
+            for template in ["{}","{} के लिए मदद","{} योजना की जानकारी चाहिए"]:
+                yield template.format(word),label
+        for word in tamil.split():
+            for template in ["{}","{} உதவி வேண்டும்","{} திட்ட விவரங்கள்"]:
+                yield template.format(word),label
     for label,words in read("train"):
         for word in words.split():
             yield word,label

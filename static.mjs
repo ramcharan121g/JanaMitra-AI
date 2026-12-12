@@ -1,3 +1,4 @@
+import {detect,localize} from './language.mjs'
 import topics from './topics.json' with {type:'json'}
 import model from './classifier.json' with {type:'json'}
 const {rows,aliases,labels,bias,vocab,idf,weights}=model
@@ -19,15 +20,15 @@ function score(text){
    return bias[i]+value/(Math.sqrt(norm)||1)
  })
 }
-export function ask({q,context=[],te=false}){
+export function ask({q,context=[],te=false,lang=detect(q,te?"te":"en")}){
  q=q.trim().toLowerCase().replace(/\s+/g,' ')
- te=te||/[ఀ-౿]/.test(q)
+ te=lang==='te'
  const words=q.split(' ')
  const scores=[q,...new Set(words)].map(score)
  const ranked=labels.map((label,i)=>[label,Math.max(...scores.map(s=>s[i]))]).sort((a,b)=>b[1]-a[1])
  const keys=new Set(q.match(/[a-z]+/g)||[])
  const supported=Object.keys(topics).filter(c=>topics[c].some(w=>/^[a-z]+$/.test(w)?keys.has(w):q.includes(w)))
- const docs=/\b(?:docs?|documents?|papers?|patralu)\b|పత్ర|డాక్యు|కాగిత|ధ్రువ|సర్టిఫికెట్/.test(q)
+ const docs=/दस्तावेज|कागज|प्रमाणपत्र|ஆவண|சான்று|\b(?:docs?|documents?|papers?|patralu)\b|పత్ర|డాక్యు|కాగిత|ధ్రువ|సర్టిఫికెట్/.test(q)
  const worker=supported.includes('Worker')
  const driver=/\b(?:drivers?|cab|taxi|rickshaw|chauffeur|auto)\b|డ్రైవర|టాక్సీ|ఆటో|క్యాబ్|కారు నడుపు/.test(q)
  const names={'pmay':[2,7],'pmjay':[3],'pm-jay':[3],'pm-kisan':[0],'pm kisan':[0],'nps':[24,25],'mgnrega':[15],'pmfby':[6],'kcc':[12],'rbsk':[19],'pm svanidhi':[17],'pm vishwakarma':[16],'pm surya ghar':[18],'ayushman':[3],'pmay-g':[7],'pmay-u':[2]}
@@ -41,9 +42,11 @@ export function ask({q,context=[],te=false}){
  }
  const rank=i=>words.reduce((s,w)=>s+(w.length>2&&rows[i].slice(2,9).join(' ').toLowerCase().includes(w)?w.length:0),i===15?-1000:0)
  ids.sort((a,b)=>rank(b)-rank(a))
- if(!ids.length&&(docs||/^(how (do i|can i|to) apply|what about eligibility|am i eligible|eligibility|how much|దరఖాస్తు|అర్హత|ఎలా దరఖాస్తు)/.test(q)))ids=context
- const r=rows[ids[0]]
+ if(!ids.length&&(docs||/^(how (do i|can i|to) apply|आवेदन|पात्रता|कैसे आवेदन|விண்ணப்ப|தகுதி|what about eligibility|am i eligible|eligibility|how much|దరఖాస్తు|అర్హత|ఎలా దరఖాస్తు)/.test(q)))ids=context
+ const r=ids.length?localize(rows[ids[0]],lang):null
  let answer=te?'పథకం పేరు లేదా వర్గం చెప్పండి.':'Which scheme or category do you mean?'
+ if(lang==='hi')answer='किस योजना या श्रेणी की जानकारी चाहिए?'
+ if(lang==='ta')answer='எந்தத் திட்டம் அல்லது வகை பற்றி அறிய விரும்புகிறீர்கள்?'
  if(r){
    const info=r[5]?(docs?r[te?8:7]:r[te?4:3]+' '+r[te?6:5])+' — '+r[te?11:10]:r[te?4:3]
    answer=r[2]+' — '+info
