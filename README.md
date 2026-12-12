@@ -31,7 +31,7 @@ Create a new key in https://console.groq.com/keys after revoking any previously 
 
 Enter the key after GROQ_API_KEY=, save and restart the server. Never put .env into an archive, commit or screenshot. Use only on localhost. The backend has no user authentication or shared-service quota controls. Check current model availability and free tier limits in Groq Console. GROQ_MODEL can be changed to another chat model supporting JSON object responses.
 
-Select Send to Groq to share your question, matching catalogue excerpts and previous result IDs with Groq. Only IDs carry over between questions. Clear results before switching topics. The sensitive text filter is partial. Never type private data. The app falls back to local summaries on provider errors or invalid source IDs. Portal links come from the catalogue. Generated text may still contain errors.
+When configured, the chat may automatically share your question, matching catalogue excerpts and previous result IDs with Groq. Only IDs carry over between questions. Clear results before switching topics. The sensitive text filter is partial. Never type private data. The app falls back to local summaries on provider errors or invalid source IDs. Portal links come from the catalogue. Generated text may still contain errors.
 
     python test_ai.py
 
@@ -43,7 +43,7 @@ Run python regional.py to reproduce training.csv, metrics.txt and predictions.cs
 
 The classifier predicts one of nine welfare information intents. Local search uses additional word scores and catalogue matching. The reported metrics measure the classifier on whole questions only. They do not measure retrieval, benefit eligibility, factual accuracy or generated answer quality. Check predictions.csv for mistakes.
 
-For the demo, disable Groq and enter నాకు గ్యాస్ కనెక్షన్ కావాలి to show automatic Telugu replies. Ask ఏ పత్రాలు కావాలి? to demonstrate document guidance. Open the scheme card to see its preliminary screening question and first contact. Show the judges the training and prediction files. Verify each scheme and collect independent Telugu queries before any public deployment.
+For the demo, enter నాకు గ్యాస్ కనెక్షన్ కావాలి to show automatic Telugu replies. Ask ఏ పత్రాలు కావాలి? to demonstrate document guidance. Open the scheme card to see its preliminary screening question and first contact. Show the judges the training and prediction files. Verify each scheme and collect independent Telugu queries before any public deployment.
 
 ## Catalogue review · 12 December 2026
 
@@ -57,7 +57,7 @@ Only the first group shows screening and preparation guidance or supplies contex
 
 POST /api/ask automatically selects up to three different official portal hosts from review.csv based on local matches. It searches the HTML text before producing a response. No extra search API key is needed. Try PMUY documents and PMUY eligibility. The second request can use the same cached page with a different excerpt.
 
-The web lookup sends only preset page and robots.txt requests. It reveals the server IP and which pages are requested to those sites. No question goes to them. Choosing Send to Groq shares the question, prior result IDs and selected page excerpts with Groq. Only previously reviewed benefit/screening entries with usable excerpts can reach Groq. Without Groq, the answer is saved guidance with the searchable source excerpt shown separately. No matching entry means no web lookup.
+The web lookup sends only preset page and robots.txt requests. It reveals the server IP and which pages are requested to those sites. No question goes to them. Automatic AI processing may share the question, prior result IDs and selected page excerpts with Groq. Only previously reviewed benefit/screening entries with usable excerpts can reach Groq. Without Groq, the answer is saved guidance with the searchable source excerpt shown separately. No matching entry means no web lookup.
 
 Results include web[].state (live, cached or unavailable), URL, UTC retrieval attempt time and excerpt. Pages are cached in process for five minutes and failures for 30 seconds. The scraper checks robots.txt, reads HTML only, skips page redirects and does not execute JavaScript. Blocking, timeouts, missing scheme text, PDFs and script-rendered pages can prevent retrieval. Retrieval does not certify freshness, completeness or factual accuracy. This is catalogue-scoped search, not open-web discovery.
 

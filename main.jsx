@@ -6,9 +6,8 @@ const cats='Agriculture Education Housing Health Pension Women Work Banking'.spl
 const tc='వ్యవసాయం విద్య గృహం ఆరోగ్యం పింఛను మహిళలు ఉపాధి బ్యాంకింగ్'.split(' ')
 function App(){
 const [te,T]=state(false),[rows,R]=state([]),[q,Q]=state(''),[page,P]=state(0),[cat,C]=state(''),[saved,S]=state(JSON.parse(localStorage.jana||'[]')),[result,F]=state(null),[item,I]=state(null),[answer,A]=state(null),[note,N]=state(''),[listening,L]=state(false)
-const [available,enable]=state(false),[online,setOnline]=state(false),[busy,setBusy]=state(false)
+const [busy,setBusy]=state(false)
 const controller=React.useRef(null)
-useEffect(()=>{fetch('/api/config').then(r=>r.json()).then(c=>enable(c.available)).catch(()=>enable(false))},[])
 const t=(a,b)=>te?b:a
 useEffect(()=>{fetch('/api/schemes').then(r=>r.json()).then(R).catch(()=>N('Unable to load schemes. Reload to retry.'))},[])
 const checked=r=>r[12].scope==='benefit and screening'
@@ -27,7 +26,7 @@ if(!q.trim()||busy)return
 const request=new AbortController()
 controller.current=request
 setBusy(true)
-try{let r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},signal:request.signal,body:JSON.stringify({q,online,te,context:result?.ids.slice(0,3)||[]})})
+try{let r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},signal:request.signal,body:JSON.stringify({q,online:true,te,context:result?.ids.slice(0,3)||[]})})
 if(!r.ok)throw Error()
 const data=await r.json()
 if(request.signal.aborted)return
@@ -59,13 +58,13 @@ return <>
 <p>{t('Discover government schemes, check eligibility and get application guidance.','ప్రభుత్వ పథకాలు, అర్హతలు, దరఖాస్తు వివరాలు తెలుసుకోండి.')}</p>
 <form onSubmit={ask}>
 <textarea disabled={busy} aria-label="Ask JanaMitra" maxLength={500} value={q} onChange={e=>Q(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing)ask(e)}} placeholder={t('Ask about schemes in English or Telugu…','మీ ప్రశ్న ఇక్కడ అడగండి…')}/>
-<div className="flex items-center justify-between"><button type="button" disabled={listening} onClick={voice}><Mic size={19}/>{listening?t('Listening…','వింటున్నాను…'):t('Speak','మాట్లాడండి')}</button>{available&&<label className="text-sm"><input type="checkbox" disabled={busy} checked={online} onChange={e=>setOnline(e.target.checked)}/> {t('Send to Groq','Groq కు పంపండి')}</label>}<button disabled={busy} className="send" aria-label="Send">{busy?"…":<ArrowUp/>}</button></div>
+<div className="flex items-center justify-between"><button type="button" disabled={listening} onClick={voice}><Mic size={19}/>{listening?t('Listening…','వింటున్నాను…'):t('Speak','మాట్లాడండి')}</button><button disabled={busy} className="send" aria-label="Send">{busy?"…":<ArrowUp/>}</button></div>
 {busy&&<div role="status" className="searching">{t('Looking up official sources…','అధికారిక సమాచారం వెతుకుతున్నాం…')}</div>}
-{online&&<small>{t('Your question goes to Groq. Leave out personal details.','మీ ప్రశ్న Groq కు వెళ్తుంది. వ్యక్తిగత వివరాలు రాయవద్దు.')}</small>}</form>
+<small>{t('An external AI service may process your question. Leave out personal details.','మీ ప్రశ్నను బాహ్య ఏఐ సేవ విశ్లేషించవచ్చు. వ్యక్తిగత వివరాలు రాయవద్దు.')}</small></form>
 <div className="examples">{[t('I’m a farmer','నేను రైతును'),t('Student scholarships','విద్యార్థులకు స్కాలర్‌షిప్'),t('Housing assistance','నాకు ఇల్లు కావాలి')].map(v=><button key={v} onClick={()=>{Q(v);document.querySelector('textarea').focus()}}>{v}</button>)}</div>
 </section>}
 <main className="wrap">{note}
-{result&&<article className="reply" aria-live="polite"><b>{result.question}</b><small>{({local:t('Saved guidance','స్థానిక సమాచారం'),groq:t('Groq AI • Check the sources below','Groq AI • ఆధారాలు చూడండి'),fallback:t('Using local guidance • AI answer unavailable','స్థానిక సమాచారం • AI అందుబాటులో లేదు'),private:t('Kept local • Possible personal details','స్థానికంగా మాత్రమే • వ్యక్తిగత వివరాలు ఉండవచ్చు')})[result.mode]}</small>
+{result&&<article className="reply" aria-live="polite"><b>{result.question}</b><small>{({local:t('Saved guidance','స్థానిక సమాచారం'),groq:t('AI answer • Check the sources below','ఏఐ సమాధానం • ఆధారాలు చూడండి'),fallback:t('Using local guidance • AI answer unavailable','స్థానిక సమాచారం • AI అందుబాటులో లేదు'),private:t('Kept local • Possible personal details','స్థానికంగా మాత్రమే • వ్యక్తిగత వివరాలు ఉండవచ్చు')})[result.mode]}</small>
 <div>{rows[result.ids[0]]&&status(rows[result.ids[0]])}</div><p>{result.answer}</p>
 {result.web?.length>0&&<div className="sources">
 <b>{t('Official source lookup','అధికారిక పేజీల పరిశీలన')}</b>
