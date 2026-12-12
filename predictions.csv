@@ -1,0 +1,46 @@
+﻿query,expected,predicted
+నా వరి పంట వానకు పోయింది బీమా వస్తుందా,Agriculture,Agriculture
+మేము రైతులం మాకు ఏమైనా ఇస్తారా,Agriculture,Agriculture
+పొలం సాగు చేయడానికి అప్పు ఎక్కడ దొరుకుతుంది,Agriculture,Agriculture
+విత్తనాలు కొనడానికి రైతుకు సాయం ఉందా,Agriculture,Agriculture
+raithu ki loan kavali,Agriculture,Agriculture
+మా అమ్మాయి చదువు ఖర్చులు భరించలేకపోతున్నాం,Education,Health
+నాకు కాలేజీలో సీటు వచ్చింది ఫీజులు ఎలా కట్టాలి,Education,Education
+ఉపకారవేతనానికి ఎప్పుడు దరఖాస్తు చేయాలి,Education,Work
+నేను ఎనిమిదవ తరగతి చదువుతున్నాను,Education,Education
+degree scholarship ela ravali,Education,Education
+మేము గుడిసెలో ఉంటున్నాం పక్కా ఇల్లు ఇస్తారా,Housing,Housing
+పల్లెలో ఇంటి కోసం ఏ పథకం ఉంది,Housing,Housing
+మా ఇంటికి సోలార్ పెట్టించాలి,Housing,Housing
+పట్టణంలో సొంత నివాసం లేదు,Housing,Housing
+illu kattukovali,Housing,Housing
+నాన్నకి ఆపరేషన్ చేయించాలి,Health,Health
+పాపకు ఆరోగ్య పరీక్ష ఎక్కడ చేస్తారు,Health,Health
+హాస్పిటల్ బిల్లు కట్టలేకపోతున్నా,Health,Housing
+ఆయుష్మాన్ పథకంలో చేరే విధానం,Health,Health
+hospital lo treatment free aa,Health,Health
+రెండో బిడ్డ ఆడపిల్ల అయితే నగదు ఇస్తారా,Women,Women
+మా ఇంట్లో గ్యాస్ లేదు,Women,Women
+నేను గర్భవతిని నాకు డబ్బులు వస్తాయా,Women,Women
+కొత్తగా తల్లినయ్యాను నాకు ఏ సాయం ఉంటుంది,Women,Women
+gas connection ela pondali,Women,Pension
+అమ్మమ్మకి ప్రతి నెలా పెన్షను వస్తుందా,Pension,Pension
+మా నాన్నకు వయసు డెబ్బై పింఛను ఎలా,Pension,Pension
+భర్తను కోల్పోయిన వారికి నెలవారీ సాయం ఉందా,Pension,Pension
+దివ్యాంగుడిని నాకు ఏ పథకం వర్తిస్తుంది,Pension,Pension
+old age pension apply cheyali,Pension,Pension
+బండిపై పండ్లు అమ్ముతాను వ్యాపారానికి అప్పు కావాలి,Work,Work
+మా ఊరిలో కూలిపని దొరుకుతుందా,Work,Work
+వడ్రంగికి పనిముట్లు ఎవరు ఇస్తారు,Work,Work
+ఉపాధి పథకంలో పేరు నమోదు ఎలా,Work,Work
+job card kosam ekkada vellali,Work,Work
+ఏమేమి కాగితాలు తీసుకెళ్లాలి,Documents,Documents
+నా దగ్గర ఏ సర్టిఫికెట్లు ఉండాలి,Documents,Documents
+ఏయే ధ్రువపత్రాలు అడుగుతారు,Documents,Documents
+దీనికి పత్రాలేమైనా కావాలా,Documents,Documents
+documents list ivvandi,Documents,Documents
+బ్యాంకు ఖాతా తెరవాలంటే ఎక్కడికి వెళ్ళాలి,Banking,Banking
+కనీస నిల్వ లేని ఖాతా ఉందా,Banking,Banking
+జనధన్ పథకం గురించి వివరించండి,Banking,Banking
+నాకు పొదుపు అకౌంట్ కావాలి,Banking,Banking
+zero balance account kavali,Banking,Banking

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 450" preserveAspectRatio="none">
+<defs>
+<g id="p" fill="#317868"><path d="M-4 0Q7-82 0-130Q13-72 4 0"/>
+<path id="f" d="M0-125Q-37-163-64-113Q-47-125-41-124L-37-131V-125Q-23-133 0-121"/>
+<use href="#f" transform="translate(0 -125) rotate(38) translate(0 125)"/><use href="#f" transform="translate(0 -125) rotate(-39) translate(0 125)"/>
+<use href="#f" transform="scale(-1 1)"/><use href="#f" transform="translate(0 -125) rotate(-48) scale(-1 1) translate(0 125)"/><use href="#f" transform="translate(0 -125) rotate(42) scale(-1 1) translate(0 125)"/></g>
+<g id="h"><path fill="#fff2c8" d="M0 0v-30l20-20 55 20V0"/><path fill="#ce7050" d="M-6-27l25-25h43l22 25H41L19-47 0-27"/><path fill="#ecc892" d="M40 0v-27h35V0"/><path fill="#5d6552" d="M14 0v-20h11V0m25-10v-10h12v10"/></g>
+<path id="b" d="M0 0q10-1 15 7 6-12 20-12-14 5-19 16z" fill="#488479"/>
+<filter id="noise"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<circle cx="214" cy="207" r="58" fill="#ffd186"/>
+<path fill="#fffdf3" d="M0 162h200q-6-13-31-12-19-28-44-12-26-42-62-2-32-9-63 26M1190 183h250v-49q-49-10-63 14-28-45-65 9-34-15-49 12-43-2-73 14"/>
+<use href="#b" x="267" y="127"/><use href="#b" transform="translate(319 105) scale(.65)"/><use href="#b" transform="translate(1160 135) scale(.75)"/><use href="#b" x="1200" y="108"/>
+<path fill="#c3dfca" d="M0 226Q84 149 169 234Q275 170 395 267L753 359 1110 256Q1190 137 1300 224Q1380 149 1440 183V450H0"/>
+<path fill="#92c4ac" d="M0 200Q137 199 305 294L670 390 1100 285Q1300 260 1440 195V450H0"/>
+<path fill="#549783" d="M0 288q20-66 57-26 35-70 90 3 45-27 83 20l330 91 606-85q30-51 80-27 35-62 88 3 60-84 106-33v182H0"/>
+<use href="#p" transform="translate(47 302) rotate(8)"/><use href="#p" transform="translate(97 301) scale(.67) rotate(-7)"/>
+<use href="#p" transform="translate(1388 302) scale(1.13) rotate(-7)"/><use href="#p" transform="translate(1347 302) scale(.77) rotate(8)"/>
+<use href="#h" transform="translate(118 302) scale(.77)"/><use href="#h" transform="translate(191 307) scale(.5)"/><use href="#h" transform="translate(1210 300) scale(.68)"/><use href="#h" transform="translate(1264 312)"/>
+<path fill="#d6df83" d="M0 277Q230 299 720 385 1130 293 1440 298V450H0"/>
+<path fill="#8eba69" d="M0 302L425 363 0 327M0 347L675 395 1440 322V450H0"/>
+<path fill="#47936b" d="M0 330Q280 390 638 417L0 390M1440 342L893 407 1440 382"/>
+<path fill="#236f5e" d="M0 370Q183 390 338 450H0M1440 365Q1190 406 1120 450H1440"/>
+<path fill="#fffdf6" d="M0 402Q325 450 720 433T1440 402V450H0"/>
+<path filter="url(#noise)" opacity=".085" d="M0 0H1440V450H0z"/>
+</svg>
